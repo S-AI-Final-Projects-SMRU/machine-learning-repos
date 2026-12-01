@@ -1,0 +1,42 @@
+R43-T001 Test Results
+
+Dataset: Synthetic fixture (3 fictional records)
+
+Test command:
+python3 -m unittest discover -s projects/algorithms/Text_Summarization_Model_Langchain_LLAMA2/course-checks/r43-t001 -p "test_*.py"
+
+Expected results:
+- All 10 unit tests pass.
+- First-sentence baseline returns the expected output.
+- Valid fixture passes schema validation.
+- Invalid records produce specific validation errors.
+- Incorrect expected output causes a test failure.
+
+Actual results:
+- 10 tests passed successfully.
+- 0 failures.
+- Deliberately incorrect expected output produced 1 failure, as expected.
+
+Conclusion:
+The bounded first-sentence baseline and schema validation checks behave as expected.
+No real-world summarization performance is claimed.
+
+Record-level Results
+
+Record R001
+Input: Ada wrote notes. Bo reviewed them.
+Expected: Ada wrote notes.
+Actual: Ada wrote notes.
+Status: PASS
+
+Record R002
+Input: One sentence.
+Expected: One sentence.
+Actual: One sentence.
+Status: PASS
+
+Record R003
+Input: (empty string)
+Expected: (empty string)
+Actual: (empty string)
+Status: PASS

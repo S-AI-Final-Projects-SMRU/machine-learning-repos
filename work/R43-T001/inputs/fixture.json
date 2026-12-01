@@ -1,0 +1,20 @@
+{
+    "dataset_type": "synthetic",
+    "records": [
+        {
+            "record_id": "R001",
+            "source_text": "Ada wrote notes. Bo reviewed them.",
+            "expected_first_sentence": "Ada wrote notes."
+        },
+        {
+            "record_id": "R002",
+            "source_text": "One sentence.",
+            "expected_first_sentence": "One sentence."
+        },
+        {
+            "record_id": "R003",
+            "source_text": "",
+            "expected_first_sentence": ""
+        }
+    ]
+}
