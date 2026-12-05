@@ -6,14 +6,14 @@ Test command:
 python3 -m unittest discover -s projects/algorithms/Text_Summarization_Model_Langchain_LLAMA2/course-checks/r43-t001 -p "test_*.py"
 
 Expected results:
-- All 10 unit tests pass.
+- All 14 unit tests pass.
 - First-sentence baseline returns the expected output.
 - Valid fixture passes schema validation.
 - Invalid records produce specific validation errors.
 - Incorrect expected output causes a test failure.
 
 Actual results:
-- 10 tests passed successfully.
+- 14 tests passed successfully.
 - 0 failures.
 - Deliberately incorrect expected output produced 1 failure, as expected.
 
@@ -40,3 +40,25 @@ Input: (empty string)
 Expected: (empty string)
 Actual: (empty string)
 Status: PASS
+
+Successful run
+Ran 14 tests in 0.000s
+
+OK
+
+Deliberate-failure run
+...F..........
+======================================================================
+FAIL: test_first_sentence (test_pipeline.TestSummarization.test_first_sentence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".../test_pipeline.py", line 21, in test_first_sentence
+    self.assertEqual(actual, expected)
+AssertionError: 'Ada wrote notes.' != 'Wrong result.'
+- Ada wrote notes.
++ Wrong result.
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+FAILED (failures=1)

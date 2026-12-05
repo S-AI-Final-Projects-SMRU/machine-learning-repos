@@ -1,7 +1,13 @@
+
 import json
 from pathlib import Path
 import unittest
-from pipeline import first_sentence_baseline, validate_record, validate_records
+
+from pipeline import (
+    first_sentence_baseline,
+    validate_record,
+    validate_records
+)
 
 
 class TestSummarization(unittest.TestCase):
@@ -38,7 +44,13 @@ class TestSummarization(unittest.TestCase):
 
         errors = validate_record(record)
 
-        self.assertTrue(any("expected_first_sentence" in error for error in errors))
+        self.assertTrue(
+            any(
+                "expected_first_sentence" in error
+                and "Field is missing" in error
+                for error in errors
+            )
+        )
 
     def test_invalid_source_text(self):
         record = {
@@ -49,7 +61,12 @@ class TestSummarization(unittest.TestCase):
 
         errors = validate_record(record)
 
-        self.assertTrue(any("source_text" in error for error in errors))
+        self.assertTrue(
+            any(
+                "source_text" in error and "Must be a string" in error
+                for error in errors
+            )
+        )
 
     def test_duplicate_record_id(self):
         records = [
@@ -67,7 +84,12 @@ class TestSummarization(unittest.TestCase):
 
         errors = validate_records(records)
 
-        self.assertTrue(any("Duplicate record ID" in error for error in errors))
+        self.assertTrue(
+            any(
+                "record_id" in error and "Duplicate record ID" in error
+                for error in errors
+            )
+        )
 
     def test_invalid_record_id(self):
         record = {
@@ -78,14 +100,25 @@ class TestSummarization(unittest.TestCase):
 
         errors = validate_record(record)
 
-        self.assertTrue(any("record_id" in error for error in errors))
+        self.assertTrue(
+            any(
+                "record_id" in error
+                and "Must be a non-empty string" in error
+                for error in errors
+            )
+        )
 
     def test_non_dictionary_record(self):
         record = ["R007", "Hello."]
 
         errors = validate_record(record)
 
-        self.assertTrue(any("Must be a dictionary" in error for error in errors))
+        self.assertTrue(
+            any(
+                "record" in error and "Must be a dictionary" in error
+                for error in errors
+            )
+        )
 
     def test_invalid_expected_sentence(self):
         record = {
@@ -97,7 +130,11 @@ class TestSummarization(unittest.TestCase):
         errors = validate_record(record)
 
         self.assertTrue(
-            any("expected_first_sentence" in error for error in errors)
+            any(
+                "expected_first_sentence" in error
+                and "Must be a string" in error
+                for error in errors
+            )
         )
 
     def test_fixture_validation(self):
@@ -119,8 +156,12 @@ class TestSummarization(unittest.TestCase):
         errors = validate_record(record)
 
         self.assertTrue(
-            any("source_text" in error for error in errors)
+            any(
+                "source_text" in error and "Must be a string" in error
+                for error in errors
+            )
         )
+
     def test_invalid_record_is_reported(self):
         records = [
             {
@@ -137,7 +178,42 @@ class TestSummarization(unittest.TestCase):
 
         errors = validate_records(records)
 
-        self.assertTrue(any("R011" in error for error in errors))
+        self.assertTrue(
+            any(
+                "R011" in error
+                and "source_text" in error
+                and "Must be a string" in error
+                for error in errors
+            )
+        )
+
+    def test_missing_record_id(self):
+        record = {
+            "source_text": "Hello.",
+            "expected_first_sentence": "Hello."
+        }
+
+        errors = validate_record(record)
+
+        self.assertTrue(
+            any(
+                "record_id" in error and "Field is missing" in error
+                for error in errors
+            )
+        )
+
+    def test_baseline_matches_all_fixture_records(self):
+        fixture_path = Path(__file__).parent / "fixture.json"
+
+        with open(fixture_path, encoding="utf-8") as file:
+            data = json.load(file)
+
+        for record in data["records"]:
+            actual = first_sentence_baseline(record["source_text"])
+            expected = record["expected_first_sentence"]
+
+            self.assertEqual(actual, expected, record["record_id"])
+
 
 if __name__ == "__main__":
     unittest.main()
