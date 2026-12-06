@@ -1,20 +1,23 @@
-Text Summarization Model using Langchain and LLAMA2
+# Text Summarization Model using Langchain and LLAMA2
+
 Welcome to the Text Summarization Model repository! This project leverages the power of Langchain and LLAMA2 to create an efficient and effective text summarization solution. This README file provides an overview of the project, installation instructions, and usage guidelines.
 
-Table of Contents
-Introduction
-Installation
-Usage
-Contributing
+## Table of Contents
 
-Introduction
+- Introduction
+- Installation
+- Usage
+- Contributing
+
+## Introduction
+
 Text summarization is the process of distilling the main ideas and important information from a piece of text, allowing users to quickly grasp its key points. This project combines the capabilities of Langchain, a language modeling tool, and LLAMA2, a summarization framework, to build a text summarization model that can handle a variety of input texts and generate concise and coherent summaries.
 
-Installation
+## Installation
+
 To get started with using the text summarization model, follow these steps:
 
-Clone the Repository 
-  
+Clone the Repository
 
 Follow these steps to use the text summarization model:
 
@@ -24,16 +27,17 @@ Run the Model: Use the provided scripts to run the text summarization model. The
 
 Output: The model will generate a summarized version of the input text. This summary should capture the essential information and key points from the original text.
 
-Contributing
+## Contributing
+
 We welcome contributions to enhance the capabilities of this text summarization model. If you'd like to contribute, please follow these steps:
 
-Fork the repository.
-Create a new branch for your feature or bug fix: git checkout -b feature-name.
-Make your modifications and commit changes: git commit -am 'Add feature'.
-Push to the branch: git push origin feature-name.
-Create a pull request outlining your changes.
+1. Fork the repository.
+2. Create a new branch for your feature or bug fix: `git checkout -b feature-name`.
+3. Make your modifications and commit changes: `git commit -am 'Add feature'`.
+4. Push to the branch: `git push origin feature-name`.
+5. Create a pull request outlining your changes.
 
-
+---
 
 ## Scoped Contribution: R43-T001
 
@@ -55,6 +59,8 @@ Each input record must contain:
 
 Invalid records are reported with their record ID, field, and reason. Records are not silently discarded.
 
+The validator also rejects malformed values, including numeric or Boolean record IDs, NaN values, lists, arrays, and tensor-like values where text is expected.
+
 ### Baseline
 
 The implementation extracts the first sentence using a simple full-stop-based approach.
@@ -63,9 +69,9 @@ This is a demonstration baseline, not an LLM-quality summarization model.
 
 ### Results
 
-The implementation was tested using 12 unit tests covering valid inputs, invalid records, duplicate IDs, missing fields, and summarization outputs.
+The implementation was tested using 20 unit tests covering valid inputs, invalid records, duplicate IDs, missing fields, malformed numeric and Boolean values, lists, arrays, NaN values, tensor-like values, and summarization outputs.
 
-All 12 tests passed. A deliberately incorrect expected output also produced a test failure, confirming that the checks detect incorrect results.
+All 20 tests passed. A deliberately incorrect expected output also produced a test failure, confirming that the checks detect incorrect results.
 
 These results demonstrate the correctness of the bounded implementation against its synthetic test cases only.
 
@@ -88,6 +94,10 @@ The test suite covers valid inputs, malformed records, duplicate IDs, missing fi
 ### Limitations
 
 - Uses a simple first-sentence baseline.
+- Splits text only on the full-stop (`.`) character to identify the first sentence.
+- Does not treat question marks (`?`) or exclamation marks (`!`) as sentence boundaries.
+- Appends a full stop (`.`) to non-empty text even when the original text has no full stop.
+- Is not a complete sentence parser and may not handle all punctuation or formatting correctly.
 - Does not use LangChain, LLAMA2, or an external language model.
 - Uses synthetic data only.
 - Does not claim real-world summarization performance.

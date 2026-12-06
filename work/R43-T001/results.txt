@@ -1,3 +1,4 @@
+
 R43-T001 Test Results
 
 Dataset: Synthetic fixture (3 fictional records)
@@ -6,14 +7,15 @@ Test command:
 python3 -m unittest discover -s projects/algorithms/Text_Summarization_Model_Langchain_LLAMA2/course-checks/r43-t001 -p "test_*.py"
 
 Expected results:
-- All 14 unit tests pass.
+- All 20 unit tests pass.
 - First-sentence baseline returns the expected output.
 - Valid fixture passes schema validation.
 - Invalid records produce specific validation errors.
+- Malformed numeric, Boolean, list, array, NaN, and tensor-like values are rejected.
 - Incorrect expected output causes a test failure.
 
 Actual results:
-- 14 tests passed successfully.
+- 20 tests passed successfully.
 - 0 failures.
 - Deliberately incorrect expected output produced 1 failure, as expected.
 
@@ -42,23 +44,35 @@ Actual: (empty string)
 Status: PASS
 
 Successful run
-Ran 14 tests in 0.000s
+
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.000s
 
 OK
 
 Deliberate-failure run
-...F..........
+
+.....F..............
 ======================================================================
 FAIL: test_first_sentence (test_pipeline.TestSummarization.test_first_sentence)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File ".../test_pipeline.py", line 21, in test_first_sentence
-    self.assertEqual(actual, expected)
+  File "/Users/tejasmartin/machine-learning-repos/projects/algorithms/Text_Summarization_Model_Langchain_LLAMA2/course-checks/r43-t001/test_pipeline.py", line 18, in test_first_sentence
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        first_sentence_baseline(text),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "Wrong result."
+        ^^^^^^^^^^^^^^^
+    )
+    ^
 AssertionError: 'Ada wrote notes.' != 'Wrong result.'
 - Ada wrote notes.
 + Wrong result.
 
+
 ----------------------------------------------------------------------
-Ran 14 tests in 0.001s
+Ran 20 tests in 0.001s
 
 FAILED (failures=1)
