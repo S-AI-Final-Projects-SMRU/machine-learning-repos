@@ -80,3 +80,20 @@ python3 -m unittest discover -s "projects/detection/Malicious Url Detection/cour
 Python 3 standard library only.
 
 No NumPy, scikit-learn, paid services, or external datasets are required.
+
+
+## Fixed split manifest
+
+The synthetic fixture is split using the default random seed (`42`).
+
+The exact expected record IDs are:
+
+| Split | Record IDs |
+|---|---|
+| Train | R002, R003, R007, R008 |
+| Validation | R004, R005 |
+| Test | R001, R006 |
+
+These assignments are deterministic. Running `create_split_manifest` with the same fixture and default seed must produce exactly these lists.
+
+The fixture is synthetic and is used only for pipeline verification. These splits do not represent model-performance results.

@@ -1,16 +1,21 @@
 test_all_records_assigned_once (test_pipeline.TestSplitManifest.test_all_records_assigned_once) ... ok
+test_chronological_order_violation_rejected (test_pipeline.TestSplitManifest.test_chronological_order_violation_rejected) ... ok
 test_chronological_splitting (test_pipeline.TestSplitManifest.test_chronological_splitting) ... ok
 test_different_seed_is_supported (test_pipeline.TestSplitManifest.test_different_seed_is_supported) ... ok
+test_duplicate_record_across_splits_rejected (test_pipeline.TestSplitManifest.test_duplicate_record_across_splits_rejected) ... ok
 test_duplicate_record_ids_rejected (test_pipeline.TestSplitManifest.test_duplicate_record_ids_rejected) ... ok
 test_expected_split_sizes (test_pipeline.TestSplitManifest.test_expected_split_sizes) ... ok
+test_fixture_exact_manifest (test_pipeline.TestSplitManifest.test_fixture_exact_manifest) ... ok
 test_group_leakage_rejected (test_pipeline.TestSplitManifest.test_group_leakage_rejected) ... ok
 test_groups_are_not_split (test_pipeline.TestSplitManifest.test_groups_are_not_split) ... ok
 test_invalid_label_rejected (test_pipeline.TestSplitManifest.test_invalid_label_rejected) ... ok
+test_missing_records_rejected (test_pipeline.TestSplitManifest.test_missing_records_rejected) ... ok
 test_reproducibility (test_pipeline.TestSplitManifest.test_reproducibility) ... ok
 test_stratification (test_pipeline.TestSplitManifest.test_stratification) ... ok
 test_user_isolation (test_pipeline.TestSplitManifest.test_user_isolation) ... ok
+test_user_leakage_rejected (test_pipeline.TestSplitManifest.test_user_leakage_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.000s
+Ran 16 tests in 0.001s
 
 OK
