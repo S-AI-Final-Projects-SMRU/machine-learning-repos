@@ -1,0 +1,31 @@
+{
+  "dataset_type": "synthetic",
+  "description": "Eight synthetic rows for offline metric verification only. These are not observations from a Parkinson's disease dataset.",
+  "seed": 42,
+  "schema": ["record_id", "group_id", "x1", "x2", "label"],
+  "splits": {
+    "train": ["R001", "R004", "R005", "R008"],
+    "validation": ["R002", "R006"],
+    "test": ["R003", "R007"]
+  },
+  "records": [
+    {"record_id": "R001", "group_id": "G001", "x1": 0, "x2": 1, "label": 0},
+    {"record_id": "R002", "group_id": "G002", "x1": 1, "x2": 1, "label": 0},
+    {"record_id": "R003", "group_id": "G003", "x1": 2, "x2": 1, "label": 0},
+    {"record_id": "R004", "group_id": "G004", "x1": 3, "x2": 1, "label": 0},
+    {"record_id": "R005", "group_id": "G005", "x1": 4, "x2": 1, "label": 1},
+    {"record_id": "R006", "group_id": "G006", "x1": 5, "x2": 1, "label": 1},
+    {"record_id": "R007", "group_id": "G007", "x1": 6, "x2": 1, "label": 1},
+    {"record_id": "R008", "group_id": "G008", "x1": 7, "x2": 1, "label": 1}
+  ],
+  "metric_examples": {
+    "classification": {
+      "truth": [1, 1, 0, 0],
+      "prediction": [1, 0, 1, 0]
+    },
+    "regression": {
+      "truth": [1, 2, 3],
+      "prediction": [1, 3, 2]
+    }
+  }
+}
