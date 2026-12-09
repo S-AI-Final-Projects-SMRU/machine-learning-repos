@@ -1,0 +1,51 @@
+{
+  "dataset_type": "synthetic",
+  "description": "Six synthetic 4x4 grayscale images for CPU-only pipeline verification. Not the real butterfly dataset.",
+  "image_shape": [4, 4],
+  "pixel_range": [0, 255],
+  "schema": ["record_id", "group_id", "pixels", "label"],
+  "seed": 42,
+  "splits": {
+    "train": ["R001", "R004"],
+    "validation": ["R002", "R005"],
+    "test": ["R003", "R006"]
+  },
+  "records": [
+    {
+      "record_id": "R001",
+      "group_id": "G001",
+      "pixels": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+      "label": 0
+    },
+    {
+      "record_id": "R002",
+      "group_id": "G002",
+      "pixels": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+      "label": 0
+    },
+    {
+      "record_id": "R003",
+      "group_id": "G003",
+      "pixels": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
+      "label": 0
+    },
+    {
+      "record_id": "R004",
+      "group_id": "G004",
+      "pixels": [[255, 0, 0, 0], [0, 255, 0, 0], [0, 0, 255, 0], [0, 0, 0, 255]],
+      "label": 1
+    },
+    {
+      "record_id": "R005",
+      "group_id": "G005",
+      "pixels": [[255, 0, 0, 0], [0, 255, 0, 0], [0, 0, 255, 0], [0, 0, 0, 255]],
+      "label": 1
+    },
+    {
+      "record_id": "R006",
+      "group_id": "G006",
+      "pixels": [[255, 0, 0, 0], [0, 255, 0, 0], [0, 0, 255, 0], [0, 0, 0, 255]],
+      "label": 1
+    }
+  ]
+}
