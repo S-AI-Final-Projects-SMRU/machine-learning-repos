@@ -1,0 +1,22 @@
+{
+  "dataset_type": "synthetic",
+  "training_labels": [
+    0,
+    1
+  ],
+  "selected_class": 0,
+  "test_record_ids": [
+    "R003",
+    "R006"
+  ],
+  "actual_labels": [
+    0,
+    1
+  ],
+  "predictions": [
+    0,
+    0
+  ],
+  "accuracy": 0.5,
+  "test_count": 2
+}

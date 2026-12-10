@@ -1,0 +1,23 @@
+test_accuracy_is_calculated_correctly (test_pipeline.TestButterflyPipeline.test_accuracy_is_calculated_correctly) ... ok
+test_accuracy_rejects_different_lengths (test_pipeline.TestButterflyPipeline.test_accuracy_rejects_different_lengths) ... ok
+test_accuracy_rejects_empty_inputs (test_pipeline.TestButterflyPipeline.test_accuracy_rejects_empty_inputs) ... ok
+test_baseline_output (test_pipeline.TestButterflyPipeline.test_baseline_output) ... ok
+test_duplicate_group_ids_are_rejected (test_pipeline.TestButterflyPipeline.test_duplicate_group_ids_are_rejected) ... ok
+test_fixture_has_all_splits (test_pipeline.TestButterflyPipeline.test_fixture_has_all_splits) ... ok
+test_fixture_has_six_records (test_pipeline.TestButterflyPipeline.test_fixture_has_six_records) ... ok
+test_fixture_images_are_four_by_four (test_pipeline.TestButterflyPipeline.test_fixture_images_are_four_by_four) ... ok
+test_fixture_is_synthetic (test_pipeline.TestButterflyPipeline.test_fixture_is_synthetic) ... ok
+test_invalid_label_is_rejected (test_pipeline.TestButterflyPipeline.test_invalid_label_is_rejected) ... ok
+test_invalid_pixel_value_is_rejected (test_pipeline.TestButterflyPipeline.test_invalid_pixel_value_is_rejected) ... ok
+test_majority_class_rejects_empty_labels (test_pipeline.TestButterflyPipeline.test_majority_class_rejects_empty_labels) ... ok
+test_majority_class_selects_most_frequent_label (test_pipeline.TestButterflyPipeline.test_majority_class_selects_most_frequent_label) ... ok
+test_majority_class_tie_selects_smallest_label (test_pipeline.TestButterflyPipeline.test_majority_class_tie_selects_smallest_label) ... ok
+test_missing_split_record_is_rejected (test_pipeline.TestButterflyPipeline.test_missing_split_record_is_rejected) ... ok
+test_overlapping_splits_are_rejected (test_pipeline.TestButterflyPipeline.test_overlapping_splits_are_rejected) ... ok
+test_predictions_match_selected_class (test_pipeline.TestButterflyPipeline.test_predictions_match_selected_class) ... ok
+test_valid_fixture_passes_validation (test_pipeline.TestButterflyPipeline.test_valid_fixture_passes_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.001s
+
+OK
