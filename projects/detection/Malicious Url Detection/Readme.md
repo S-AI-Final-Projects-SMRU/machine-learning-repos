@@ -27,3 +27,7 @@ I have used  two models for my classification.
 - Random Forest
 - Decision tree is the most powerful and popular tool for classification and prediction. A Decision tree is a flowchart-like tree structure, where each internal node denotes a test on an attribute, each branch represents an outcome of the test, and each leaf node (terminal node) holds a class label.
 Random Forest is a classifier that contains a number of decision trees on various subsets of the given dataset and takes the average to improve the predictive accuracy of that dataset.
+
+# Course Checks
+
+- [R43-T002: Deterministic Split Manifest](course-checks/r43-t002/README.md) — Implements and tests a deterministic, group-aware train/validation/test splitting pipeline using a synthetic fixture.
