@@ -1,0 +1,29 @@
+R43-T006 EXPECTED VS ACTUAL RESULTS
+Expected validation predictions: [1]
+Expected test predictions: [0]
+Actual pipeline result:
+{'validation_predictions': [1], 'test_predictions': [0], 'vocabulary': ['apple', 'blue', 'cloud', 'fruit', 'red', 'sky'], 'training_samples': 4, 'validation_samples': 1, 'test_samples': 1, 'seed': 42, 'epochs': 0, 'update_steps': 0}
+test_boolean_label_rejected (test_pipeline.TestTextPipeline.test_boolean_label_rejected) ... ok
+test_duplicate_record_id_rejected (test_pipeline.TestTextPipeline.test_duplicate_record_id_rejected) ... ok
+test_empty_prediction_text_rejected (test_pipeline.TestTextPipeline.test_empty_prediction_text_rejected) ... ok
+test_empty_text_rejected (test_pipeline.TestTextPipeline.test_empty_text_rejected) ... ok
+test_exact_fixture_records (test_pipeline.TestTextPipeline.test_exact_fixture_records) ... ok
+test_fixed_seed_and_resource_limits (test_pipeline.TestTextPipeline.test_fixed_seed_and_resource_limits) ... ok
+test_fixture_is_explicitly_synthetic (test_pipeline.TestTextPipeline.test_fixture_is_explicitly_synthetic) ... ok
+test_incomplete_split_rejected (test_pipeline.TestTextPipeline.test_incomplete_split_rejected) ... ok
+test_invalid_label_rejected (test_pipeline.TestTextPipeline.test_invalid_label_rejected) ... ok
+test_more_than_32_samples_rejected (test_pipeline.TestTextPipeline.test_more_than_32_samples_rejected) ... ok
+test_non_synthetic_fixture_rejected (test_pipeline.TestTextPipeline.test_non_synthetic_fixture_rejected) ... ok
+test_pipeline_concrete_predictions_and_interface (test_pipeline.TestTextPipeline.test_pipeline_concrete_predictions_and_interface) ... ok
+test_prediction_before_fit_rejected (test_pipeline.TestTextPipeline.test_prediction_before_fit_rejected) ... ok
+test_prediction_does_not_change_learned_state (test_pipeline.TestTextPipeline.test_prediction_does_not_change_learned_state) ... ok
+test_split_manifest_is_complete_and_disjoint (test_pipeline.TestTextPipeline.test_split_manifest_is_complete_and_disjoint) ... ok
+test_split_overlap_rejected (test_pipeline.TestTextPipeline.test_split_overlap_rejected) ... ok
+test_unknown_split_id_rejected (test_pipeline.TestTextPipeline.test_unknown_split_id_rejected) ... ok
+test_vocabulary_is_learned_from_training_only (test_pipeline.TestTextPipeline.test_vocabulary_is_learned_from_training_only) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.000s
+
+OK
+Test exit status: 0 (PASS)
