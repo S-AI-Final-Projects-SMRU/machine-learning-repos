@@ -1,0 +1,14 @@
+.F...................
+======================================================================
+FAIL: test_concrete_predictions_and_result (test_pipeline.TestClassificationPipeline.test_concrete_predictions_and_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejasmartin/machine-learning-repos/projects/classification/Domestic Violence Against Women Classification/course-checks/r43-t007/test_pipeline.py", line 100, in test_concrete_predictions_and_result
+    self.assertEqual(result["selected_class"], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.001s
+
+FAILED (failures=1)
