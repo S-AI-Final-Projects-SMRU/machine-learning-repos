@@ -92,3 +92,38 @@ Produce a machine learning model to diagnose Parkinson’s disease given various
 - Shahbakhi, Mohammad, Danial Taheri Far, and Ehsan Tahami. "Speech Analysis for Diagnosis of Parkinson’s Disease Using Genetic Algorithm and Support Vector Machine."Journal of Biomedical Science and Engineering 07.04 (2014): 147-56. Scientific Research. July 2014. Web. 2 Mar. 2017.
 - "Speech and Communication." Speech and Communication. Parkinson's Disease Foundation, n.d. Web. 22 Mar. 2017.
 - Sriram, Tarigoppula V. S., M. Venkateswara Rao, G. V. Satya Narayana, and D. S. V. G. K. Kaladhar. "Diagnosis of Parkinson Disease Using Machine Learning and Data Mining Systems from Voice Dataset." SpringerLink. Springer, Cham, 01 Jan. 1970. Web. 17 Mar. 2017.
+
+
+
+## Step 6 — Link the checks from the project documentation
+
+This command safely adds a section to the project's `README.md` without duplicating it if the section already exists.
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+
+path = Path("projects/detection/Parkinson Disease Detection/README.md")
+marker = "## Scoped course checks (R43-T004)"
+
+if not path.exists():
+    path.write_text("# Parkinson Disease Detection\n", encoding="utf-8")
+
+content = path.read_text(encoding="utf-8")
+
+if marker not in content:
+    content += """
+
+## Scoped course checks (R43-T004)
+
+The `course-checks/r43-t004/` directory contains an offline, CPU-only
+synthetic fixture and independent checks for binary classification
+precision, recall, F1, and regression mean absolute error.
+
+These checks verify metric calculations only. Their synthetic results
+are not evidence of real-world or clinical Parkinson's disease detection.
+
+Run the checks from the repository root:
+
+```bash
+python3 -m unittest discover -s "projects/detection/Parkinson Disease Detection/course-checks/r43-t004" -p "test_*.py" -v

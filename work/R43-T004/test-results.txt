@@ -1,0 +1,29 @@
+test_classification_confusion_counts (test_pipeline.TestEvaluationPipeline.test_classification_confusion_counts) ... ok
+test_classification_precision_and_recall (test_pipeline.TestEvaluationPipeline.test_classification_precision_and_recall) ... ok
+test_classification_rejects_different_lengths (test_pipeline.TestEvaluationPipeline.test_classification_rejects_different_lengths) ... ok
+test_classification_rejects_empty_inputs (test_pipeline.TestEvaluationPipeline.test_classification_rejects_empty_inputs) ... ok
+test_classification_rejects_non_binary_values (test_pipeline.TestEvaluationPipeline.test_classification_rejects_non_binary_values) ... ok
+test_classification_rejects_unsupported_zero_division (test_pipeline.TestEvaluationPipeline.test_classification_rejects_unsupported_zero_division) ... ok
+test_complete_evaluation_output (test_pipeline.TestEvaluationPipeline.test_complete_evaluation_output) ... ok
+test_duplicate_group_id_is_rejected (test_pipeline.TestEvaluationPipeline.test_duplicate_group_id_is_rejected) ... ok
+test_duplicate_record_id_is_rejected (test_pipeline.TestEvaluationPipeline.test_duplicate_record_id_is_rejected) ... ok
+test_feature_values (test_pipeline.TestEvaluationPipeline.test_feature_values) ... ok
+test_fixture_has_eight_records (test_pipeline.TestEvaluationPipeline.test_fixture_has_eight_records) ... ok
+test_fixture_is_synthetic (test_pipeline.TestEvaluationPipeline.test_fixture_is_synthetic) ... ok
+test_invalid_label_is_rejected (test_pipeline.TestEvaluationPipeline.test_invalid_label_is_rejected) ... ok
+test_labels (test_pipeline.TestEvaluationPipeline.test_labels) ... ok
+test_regression_mae (test_pipeline.TestEvaluationPipeline.test_regression_mae) ... ok
+test_regression_rejects_different_lengths (test_pipeline.TestEvaluationPipeline.test_regression_rejects_different_lengths) ... ok
+test_regression_rejects_empty_inputs (test_pipeline.TestEvaluationPipeline.test_regression_rejects_empty_inputs) ... ok
+test_regression_rejects_non_numeric_values (test_pipeline.TestEvaluationPipeline.test_regression_rejects_non_numeric_values) ... ok
+test_split_overlap_is_rejected (test_pipeline.TestEvaluationPipeline.test_split_overlap_is_rejected) ... ok
+test_splits_are_complete_and_disjoint (test_pipeline.TestEvaluationPipeline.test_splits_are_complete_and_disjoint) ... ok
+test_splits_are_stratified (test_pipeline.TestEvaluationPipeline.test_splits_are_stratified) ... ok
+test_valid_fixture_passes (test_pipeline.TestEvaluationPipeline.test_valid_fixture_passes) ... ok
+test_zero_actual_positives_gives_zero_recall (test_pipeline.TestEvaluationPipeline.test_zero_actual_positives_gives_zero_recall) ... ok
+test_zero_predicted_positives_gives_zero_precision (test_pipeline.TestEvaluationPipeline.test_zero_predicted_positives_gives_zero_precision) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.001s
+
+OK
