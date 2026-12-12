@@ -1,0 +1,9 @@
+{
+  "dataset_type": "synthetic_contamination_test",
+  "description": "Intentionally invalid split: R001 appears in both training and validation.",
+  "splits": {
+    "train": ["R001", "R002", "R005", "R006"],
+    "validation": ["R001", "R007"],
+    "test": ["R004", "R008"]
+  }
+}

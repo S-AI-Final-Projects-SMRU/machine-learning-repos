@@ -1,0 +1,29 @@
+test_contamination_fixture_rejected (test_pipeline.TestPreprocessing.test_contamination_fixture_rejected) ... ok
+test_empty_training_data_rejected (test_pipeline.TestPreprocessing.test_empty_training_data_rejected) ... ok
+test_feature_order_rejected (test_pipeline.TestPreprocessing.test_feature_order_rejected) ... ok
+test_fixed_seed_and_stratification (test_pipeline.TestPreprocessing.test_fixed_seed_and_stratification) ... ok
+test_fixture_values_and_split_sizes (test_pipeline.TestPreprocessing.test_fixture_values_and_split_sizes) ... ok
+test_group_overlap_rejected (test_pipeline.TestPreprocessing.test_group_overlap_rejected) ... ok
+test_invalid_label_rejected (test_pipeline.TestPreprocessing.test_invalid_label_rejected) ... ok
+test_missing_value_rejected (test_pipeline.TestPreprocessing.test_missing_value_rejected) ... ok
+test_non_numeric_feature_rejected (test_pipeline.TestPreprocessing.test_non_numeric_feature_rejected) ... ok
+test_split_isolation (test_pipeline.TestPreprocessing.test_split_isolation) ... ok
+test_training_only_statistics (test_pipeline.TestPreprocessing.test_training_only_statistics) ... ok
+test_training_output_values_dtype_and_shape (test_pipeline.TestPreprocessing.test_training_output_values_dtype_and_shape) ... ok
+test_transform_cannot_fit_unfitted_instance (test_pipeline.TestPreprocessing.test_transform_cannot_fit_unfitted_instance) ... ok
+test_validation_and_test_use_training_statistics (test_pipeline.TestPreprocessing.test_validation_and_test_use_training_statistics) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
+
+MUTATION TEST EVIDENCE
+----------------------
+Original expected mean: 2.5
+Deliberately incorrect expected mean: 99.0
+Actual mean: 2.5
+Mutation test result: FAILED AS EXPECTED
+Failure detected: AssertionError (2.5 != 99.0)
+Original test file restored.
+Final verification: 14 tests passed.
