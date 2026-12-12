@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "feature_order": ["x1", "x2"],
+  "split_ids": {
+    "train": ["R001", "R002", "R005", "R006"],
+    "validation": ["R003", "R007"],
+    "test": ["R004", "R008"]
+  },
+  "algorithm": {
+    "name": "majority_class",
+    "tie_break_label": 0
+  }
+}

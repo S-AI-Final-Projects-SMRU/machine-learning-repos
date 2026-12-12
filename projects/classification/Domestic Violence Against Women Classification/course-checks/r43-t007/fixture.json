@@ -1,0 +1,21 @@
+{
+  "dataset_type": "synthetic_classification_fixture",
+  "description": "Eight synthetic rows for offline pipeline verification only. These are not observations from the named real dataset.",
+  "schema": [
+    "record_id",
+    "group_id",
+    "x1",
+    "x2",
+    "label"
+  ],
+  "records": [
+    {"record_id": "R001", "group_id": "G001", "x1": 0, "x2": 1, "label": 0},
+    {"record_id": "R002", "group_id": "G002", "x1": 1, "x2": 1, "label": 0},
+    {"record_id": "R003", "group_id": "G003", "x1": 2, "x2": 1, "label": 0},
+    {"record_id": "R004", "group_id": "G004", "x1": 3, "x2": 1, "label": 0},
+    {"record_id": "R005", "group_id": "G005", "x1": 4, "x2": 1, "label": 1},
+    {"record_id": "R006", "group_id": "G006", "x1": 5, "x2": 1, "label": 1},
+    {"record_id": "R007", "group_id": "G007", "x1": 6, "x2": 1, "label": 1},
+    {"record_id": "R008", "group_id": "G008", "x1": 7, "x2": 1, "label": 1}
+  ]
+}

@@ -1,0 +1,15 @@
+Python:
+Python 3.14.7
+
+Platform:
+macOS-27.0.1-arm64-arm-64bit-Mach-O
+arm64
+
+Git:
+git version 2.54.0 (Apple Git-157)
+
+Repository commit:
+3832c30d2939aee2dd1006d7fb79d319957f053d
+
+Branch:
+R43-T007

@@ -1,0 +1,13 @@
+R43-T007 expected results
+
+- Fixture: 8 synthetic records, with x1 values 0 through 7, x2 equal to 1, and four records per class.
+- Split: train R001,R002,R005,R006; validation R003,R007; test R004,R008.
+- Split properties: every record appears exactly once; no group appears in more than one split; each split contains both labels.
+- Algorithm: majority-class baseline trained only on the training split.
+- Tie-break: label 0.
+- Expected selected class: 0.
+- Expected validation predictions: [0, 0].
+- Expected test predictions: [0, 0].
+- Configuration JSON reload: reproduces the same split and predictions.
+- Invalid and contradictory configurations or inputs: rejected.
+- These checks use synthetic data only and do not measure real-world model performance.
