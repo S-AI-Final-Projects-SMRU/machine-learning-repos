@@ -1,0 +1,7 @@
+Synthetic pipeline verification expectations:
+- Eight records are accepted under the documented schema.
+- Predictions: R001=0, R002=0, R003=0, R004=0,
+  R005=1, R006=1, R007=1, R008=1.
+- Reversing record order preserves predictions after alignment by record_id.
+- A row missing x2 is rejected with ValueError.
+- The fixed train/validation/test split is complete, disjoint, and stratified.

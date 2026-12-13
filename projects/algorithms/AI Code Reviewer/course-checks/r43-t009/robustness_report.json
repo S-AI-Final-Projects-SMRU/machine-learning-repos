@@ -1,0 +1,22 @@
+{
+  "dataset_type": "synthetic",
+  "purpose": "pipeline verification only",
+  "seed": 42,
+  "transformation": "reverse record order",
+  "alignment_key": "record_id",
+  "evaluated_test_records": 2,
+  "original_test_predictions": {
+    "R004": 0,
+    "R008": 1
+  },
+  "reordered_test_predictions": {
+    "R004": 0,
+    "R008": 1
+  },
+  "order_invariance_preserved": true,
+  "unsupported_input": "missing x2 field",
+  "unsupported_input_result": {
+    "rejected": true,
+    "reason": "Each row must contain exactly the required fields."
+  }
+}
