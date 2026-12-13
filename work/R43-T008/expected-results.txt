@@ -1,0 +1,15 @@
+R43-T008 Expected Results
+
+Fixture records: 8
+Train records: 4
+Validation records: 2
+Test records: 2
+
+Expected errors: 1
+Incorrect record ID: R008
+Expected value: 1
+Predicted value: 0
+Reason category: prediction_mismatch
+
+Correct test record R004 must not appear.
+Aggregate error count must equal detailed error rows.
