@@ -27,3 +27,12 @@ Ran 18 tests in 0.000s
 
 OK
 Test exit status: 0 (PASS)
+
+REVIEW UPDATE: FINITE OUTPUT AND SPLIT SHAPE CHECKS
+
+- All 20 unit tests passed.
+- Per-class log scores were checked with math.isfinite().
+- All train, validation, and test log scores were finite.
+- Train prediction count matched the train split size.
+- Validation prediction count matched the validation split size.
+- Test prediction count matched the test split size.

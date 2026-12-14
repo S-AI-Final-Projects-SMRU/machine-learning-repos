@@ -1,3 +1,4 @@
+
 """Deterministic, standard-library text classification smoke test."""
 
 import json
@@ -134,10 +135,14 @@ class DeterministicTextBaseline:
     def fit(self, training_records):
         """Learn vocabulary and token counts from training records only."""
         if not training_records or len(training_records) > 32:
-            raise ContractError("Training sample count must be between 1 and 32")
+            raise ContractError(
+                "Training sample count must be between 1 and 32"
+            )
 
         self.vocabulary = set()
-        self.token_counts = {label: Counter() for label in ALLOWED_LABELS}
+        self.token_counts = {
+            label: Counter() for label in ALLOWED_LABELS
+        }
         self.document_counts = Counter()
         self.total_tokens = Counter()
 
@@ -160,8 +165,8 @@ class DeterministicTextBaseline:
         self.fitted = True
         return self
 
-    def predict_one(self, text):
-        """Predict one label using learned training-only counts."""
+    def predict_scores(self, text):
+        """Return per-class log scores for a text record."""
         if not self.fitted:
             raise ContractError("Model must be fitted before prediction")
 
@@ -181,10 +186,17 @@ class DeterministicTextBaseline:
             for token in tokenize(text):
                 if token in self.vocabulary:
                     count = self.token_counts[label][token]
-                    score += math.log((count + 1) / denominator)
+                    score += math.log(
+                        (count + 1) / denominator
+                    )
 
             scores[label] = score
 
+        return scores
+
+    def predict_one(self, text):
+        """Predict one label using learned training-only counts."""
+        scores = self.predict_scores(text)
         return max(scores, key=scores.get)
 
     def predict(self, records):
@@ -193,26 +205,39 @@ class DeterministicTextBaseline:
 
 
 def run_pipeline(data):
-    """Validate fixture, fit on train, and predict held-out records."""
+    """Validate fixture, fit on train, and predict all splits."""
     validate_fixture(data)
     validate_splits(data["splits"], data["records"])
 
     row_map = {row["record_id"]: row for row in data["records"]}
+
     train = [row_map[item] for item in data["splits"]["train"]]
-    validation = [row_map[item] for item in data["splits"]["validation"]]
+    validation = [
+        row_map[item] for item in data["splits"]["validation"]
+    ]
     test = [row_map[item] for item in data["splits"]["test"]]
 
     model = DeterministicTextBaseline(seed=data["seed"])
     model.fit(train)
 
     return {
+        "train_predictions": model.predict(train),
         "validation_predictions": model.predict(validation),
         "test_predictions": model.predict(test),
+        "train_scores": [
+            model.predict_scores(row["text"]) for row in train
+        ],
+        "validation_scores": [
+            model.predict_scores(row["text"]) for row in validation
+        ],
+        "test_scores": [
+            model.predict_scores(row["text"]) for row in test
+        ],
         "vocabulary": list(model.vocabulary),
         "training_samples": len(train),
         "validation_samples": len(validation),
         "test_samples": len(test),
         "seed": data["seed"],
         "epochs": 0,
-        "update_steps": 0
+        "update_steps": 0,
     }

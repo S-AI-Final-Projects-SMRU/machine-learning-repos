@@ -1,7 +1,9 @@
+
 """Unit tests for the deterministic synthetic text pipeline."""
 
 import copy
 import json
+import math
 import unittest
 from pathlib import Path
 
@@ -46,7 +48,10 @@ class TestTextPipeline(unittest.TestCase):
     def test_fixed_seed_and_resource_limits(self):
         self.assertEqual(self.fixture["seed"], 42)
         limits = self.fixture["limits"]
-        self.assertLessEqual(len(self.fixture["records"]), limits["max_samples"])
+        self.assertLessEqual(
+            len(self.fixture["records"]),
+            limits["max_samples"],
+        )
         self.assertLessEqual(limits["max_epochs"], 1)
         self.assertLessEqual(limits["max_update_steps"], 20)
 
@@ -106,59 +111,69 @@ class TestTextPipeline(unittest.TestCase):
     def test_duplicate_record_id_rejected(self):
         data = copy.deepcopy(self.fixture)
         data["records"][1]["record_id"] = "t1"
+
         with self.assertRaises(ContractError):
             validate_fixture(data)
 
     def test_invalid_label_rejected(self):
         data = copy.deepcopy(self.fixture)
         data["records"][0]["label"] = 2
+
         with self.assertRaises(ContractError):
             validate_fixture(data)
 
     def test_boolean_label_rejected(self):
         data = copy.deepcopy(self.fixture)
         data["records"][0]["label"] = True
+
         with self.assertRaises(ContractError):
             validate_fixture(data)
 
     def test_empty_text_rejected(self):
         data = copy.deepcopy(self.fixture)
         data["records"][0]["text"] = "   "
+
         with self.assertRaises(ContractError):
             validate_fixture(data)
 
     def test_non_synthetic_fixture_rejected(self):
         data = copy.deepcopy(self.fixture)
         data["dataset_type"] = "real_dataset"
+
         with self.assertRaises(ContractError):
             validate_fixture(data)
 
     def test_more_than_32_samples_rejected(self):
         data = copy.deepcopy(self.fixture)
         data["records"] = data["records"] * 6
+
         with self.assertRaises(ContractError):
             validate_fixture(data)
 
     def test_split_overlap_rejected(self):
         splits = copy.deepcopy(self.fixture["splits"])
         splits["validation"].append("t1")
+
         with self.assertRaises(ContractError):
             validate_splits(splits, self.fixture["records"])
 
     def test_incomplete_split_rejected(self):
         splits = copy.deepcopy(self.fixture["splits"])
         splits["test"] = []
+
         with self.assertRaises(ContractError):
             validate_splits(splits, self.fixture["records"])
 
     def test_unknown_split_id_rejected(self):
         splits = copy.deepcopy(self.fixture["splits"])
         splits["test"] = ["unknown"]
+
         with self.assertRaises(ContractError):
             validate_splits(splits, self.fixture["records"])
 
     def test_prediction_before_fit_rejected(self):
         model = DeterministicTextBaseline()
+
         with self.assertRaises(ContractError):
             model.predict_one("red apple")
 
@@ -173,6 +188,30 @@ class TestTextPipeline(unittest.TestCase):
 
         with self.assertRaises(ContractError):
             model.predict_one("  ")
+
+    def test_all_log_scores_are_finite(self):
+        result = run_pipeline(self.fixture)
+
+        for split in ("train", "validation", "test"):
+            for record_scores in result[f"{split}_scores"]:
+                for score in record_scores.values():
+                    self.assertTrue(math.isfinite(score))
+
+    def test_prediction_lengths_match_split_sizes(self):
+        result = run_pipeline(self.fixture)
+
+        self.assertEqual(
+            len(result["train_predictions"]),
+            len(self.fixture["splits"]["train"]),
+        )
+        self.assertEqual(
+            len(result["validation_predictions"]),
+            len(self.fixture["splits"]["validation"]),
+        )
+        self.assertEqual(
+            len(result["test_predictions"]),
+            len(self.fixture["splits"]["test"]),
+        )
 
 
 if __name__ == "__main__":
