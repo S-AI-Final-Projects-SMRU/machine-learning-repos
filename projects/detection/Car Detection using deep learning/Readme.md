@@ -74,3 +74,23 @@ The MobileNetSSD-based car detection model proved to be effective in accurately 
 ## Acknowledgements
 
 We acknowledge the use of the MobileNetSSD model and thank the contributors of TensorFlow, OpenCV, and other open-source libraries used in this project.
+
+## Scoped Course Checks
+
+The R43-T005 contribution implements an offline numeric preprocessing
+contract using an explicitly synthetic eight-row fixture.
+
+It verifies training-only standardization, feature ordering, label
+validation, missing-value rejection and split isolation.
+
+This is pipeline verification only, not evidence of real-world
+car detection performance.
+
+See [R43-T005 preprocessing checks](course-checks/r43-t005/README.md)
+for the data contract, split manifest, implementation and tests.
+
+Run the checks from the repository root:
+
+```bash
+python3 -m unittest discover -s 'projects/detection/Car Detection using deep learning/course-checks/r43-t005' -p "test_*.py"
+```
