@@ -1,0 +1,18 @@
+{
+  "dataset_type": "synthetic",
+  "purpose": "pipeline verification only",
+  "seed": 42,
+  "evaluated_test_records": 2,
+  "error_count": 1,
+  "error_counts_by_reason": {
+    "prediction_mismatch": 1
+  },
+  "errors": [
+    {
+      "record_id": "R008",
+      "expected": 1,
+      "predicted": 0,
+      "reason_category": "prediction_mismatch"
+    }
+  ]
+}

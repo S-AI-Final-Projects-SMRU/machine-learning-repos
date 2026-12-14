@@ -1,0 +1,18 @@
+test_aggregate_error_counts_match_details (test_pipeline.FloodErrorAnalysisTests.test_aggregate_error_counts_match_details) ... ok
+test_correct_prediction_does_not_appear (test_pipeline.FloodErrorAnalysisTests.test_correct_prediction_does_not_appear) ... ok
+test_duplicate_prediction_is_rejected (test_pipeline.FloodErrorAnalysisTests.test_duplicate_prediction_is_rejected) ... ok
+test_fixture_has_eight_records (test_pipeline.FloodErrorAnalysisTests.test_fixture_has_eight_records) ... ok
+test_fixture_rejects_duplicate_group_id (test_pipeline.FloodErrorAnalysisTests.test_fixture_rejects_duplicate_group_id) ... ok
+test_fixture_rejects_duplicate_record_id (test_pipeline.FloodErrorAnalysisTests.test_fixture_rejects_duplicate_record_id) ... ok
+test_fixture_values_match_contract (test_pipeline.FloodErrorAnalysisTests.test_fixture_values_match_contract) ... ok
+test_injected_error_has_correct_record_id (test_pipeline.FloodErrorAnalysisTests.test_injected_error_has_correct_record_id) ... ok
+test_missing_prediction_is_rejected (test_pipeline.FloodErrorAnalysisTests.test_missing_prediction_is_rejected) ... ok
+test_non_binary_prediction_is_rejected (test_pipeline.FloodErrorAnalysisTests.test_non_binary_prediction_is_rejected) ... ok
+test_report_is_labeled_synthetic (test_pipeline.FloodErrorAnalysisTests.test_report_is_labeled_synthetic) ... ok
+test_split_is_complete_and_disjoint (test_pipeline.FloodErrorAnalysisTests.test_split_is_complete_and_disjoint) ... ok
+test_split_rejects_overlap (test_pipeline.FloodErrorAnalysisTests.test_split_rejects_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.000s
+
+OK
