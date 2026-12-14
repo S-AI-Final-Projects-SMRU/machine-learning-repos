@@ -1,0 +1,22 @@
+test_wrong_expected_prediction_is_rejected (__main__.MutationCheck.test_wrong_expected_prediction_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_wrong_expected_prediction_is_rejected (__main__.MutationCheck.test_wrong_expected_prediction_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejasmartin/machine-learning-repos/work/R43-T010/mutation_check.py", line 28, in test_wrong_expected_prediction_is_rejected
+    self.assertEqual(result, [999])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [11.0] != [999]
+
+First differing element 0:
+11.0
+999
+
+- [11.0]
++ [999]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
