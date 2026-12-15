@@ -1,0 +1,20 @@
+test_before_and_after_save_predictions_agree (test_pipeline.RegressionPipelineTests.test_before_and_after_save_predictions_agree) ... ok
+test_duplicate_record_id_fails (test_pipeline.RegressionPipelineTests.test_duplicate_record_id_fails) ... ok
+test_extra_input_field_fails (test_pipeline.RegressionPipelineTests.test_extra_input_field_fails) ... ok
+test_fixture_formula (test_pipeline.RegressionPipelineTests.test_fixture_formula) ... ok
+test_fixture_has_six_synthetic_rows (test_pipeline.RegressionPipelineTests.test_fixture_has_six_synthetic_rows) ... ok
+test_invalid_fixture_split_fails (test_pipeline.RegressionPipelineTests.test_invalid_fixture_split_fails) ... ok
+test_loaded_model_predicts_without_training_data (test_pipeline.RegressionPipelineTests.test_loaded_model_predicts_without_training_data) ... ok
+test_missing_input_field_fails (test_pipeline.RegressionPipelineTests.test_missing_input_field_fails) ... ok
+test_model_file_is_json (test_pipeline.RegressionPipelineTests.test_model_file_is_json) ... ok
+test_model_version_mismatch_fails (test_pipeline.RegressionPipelineTests.test_model_version_mismatch_fails) ... ok
+test_non_finite_input_fails (test_pipeline.RegressionPipelineTests.test_non_finite_input_fails) ... ok
+test_predictions_match_formula (test_pipeline.RegressionPipelineTests.test_predictions_match_formula) ... ok
+test_schema_version_mismatch_fails (test_pipeline.RegressionPipelineTests.test_schema_version_mismatch_fails) ... ok
+test_split_separation (test_pipeline.RegressionPipelineTests.test_split_separation) ... ok
+test_training_uses_expected_parameters (test_pipeline.RegressionPipelineTests.test_training_uses_expected_parameters) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.003s
+
+OK
