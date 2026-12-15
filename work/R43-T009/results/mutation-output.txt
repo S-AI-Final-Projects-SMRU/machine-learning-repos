@@ -1,0 +1,40 @@
+test_classification_rule_returns_expected_predictions (test_pipeline.RecordOrderRobustnessTests.test_classification_rule_returns_expected_predictions) ... FAIL
+test_duplicate_group_id_is_rejected (test_pipeline.RecordOrderRobustnessTests.test_duplicate_group_id_is_rejected) ... ok
+test_duplicate_record_id_is_rejected (test_pipeline.RecordOrderRobustnessTests.test_duplicate_record_id_is_rejected) ... ok
+test_fixture_contains_exactly_eight_rows (test_pipeline.RecordOrderRobustnessTests.test_fixture_contains_exactly_eight_rows) ... ok
+test_fixture_has_stable_unique_ids (test_pipeline.RecordOrderRobustnessTests.test_fixture_has_stable_unique_ids) ... ok
+test_fixture_values_match_contract (test_pipeline.RecordOrderRobustnessTests.test_fixture_values_match_contract) ... ok
+test_missing_required_field_is_rejected (test_pipeline.RecordOrderRobustnessTests.test_missing_required_field_is_rejected) ... ok
+test_non_binary_label_is_rejected (test_pipeline.RecordOrderRobustnessTests.test_non_binary_label_is_rejected) ... ok
+test_non_integer_feature_is_rejected (test_pipeline.RecordOrderRobustnessTests.test_non_integer_feature_is_rejected) ... ok
+test_overlapping_split_is_rejected (test_pipeline.RecordOrderRobustnessTests.test_overlapping_split_is_rejected) ... ok
+test_reordering_preserves_predictions_after_id_alignment (test_pipeline.RecordOrderRobustnessTests.test_reordering_preserves_predictions_after_id_alignment) ... ok
+test_robustness_report_confirms_order_invariance (test_pipeline.RecordOrderRobustnessTests.test_robustness_report_confirms_order_invariance) ... ok
+test_split_is_complete_disjoint_and_stratified (test_pipeline.RecordOrderRobustnessTests.test_split_is_complete_disjoint_and_stratified) ... ok
+
+======================================================================
+FAIL: test_classification_rule_returns_expected_predictions (test_pipeline.RecordOrderRobustnessTests.test_classification_rule_returns_expected_predictions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejasmartin/machine-learning-repos/projects/algorithms/AI Code Reviewer/course-checks/r43-t009/test_pipeline.py", line 46, in test_classification_rule_returns_expected_predictions
+    self.assertEqual(classify_records(ROWS), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'R00[20 chars]003': 0, 'R004': 0, 'R005': 1, 'R006': 1, 'R007': 1, 'R008': 1} != {'R00[20 chars]003': 0, 'R004': 0, 'R005': 1, 'R006': 1, 'R007': 1, 'R008': 0}
+  {'R001': 0,
+   'R002': 0,
+   'R003': 0,
+   'R004': 0,
+   'R005': 1,
+   'R006': 1,
+   'R007': 1,
+-  'R008': 1}
+?          ^
+
++  'R008': 0}
+?          ^
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+FAILED (failures=1)
