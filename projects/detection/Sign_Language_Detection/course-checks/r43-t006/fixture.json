@@ -1,0 +1,24 @@
+{
+  "dataset_type": "synthetic_text_pipeline_fixture",
+  "description": "Six fictional text records for offline pipeline smoke testing only. Not a real sign-language corpus.",
+  "seed": 42,
+  "limits": {
+    "max_samples": 32,
+    "max_epochs": 1,
+    "max_update_steps": 20
+  },
+  "schema": ["record_id", "text", "label"],
+  "records": [
+    {"record_id": "t1", "text": "red apple", "label": 1},
+    {"record_id": "t2", "text": "green apple", "label": 1},
+    {"record_id": "t3", "text": "blue sky", "label": 0},
+    {"record_id": "t4", "text": "dark sky", "label": 0},
+    {"record_id": "t5", "text": "red fruit", "label": 1},
+    {"record_id": "t6", "text": "blue cloud", "label": 0}
+  ],
+  "splits": {
+    "train": ["t1", "t3", "t5", "t6"],
+    "validation": ["t2"],
+    "test": ["t4"]
+  }
+}

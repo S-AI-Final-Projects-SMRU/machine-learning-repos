@@ -1,0 +1,8 @@
+R43-T006 Tool Versions
+Date: Fri Dec 11 21:52:10 IST 2026
+
+Python 3.14.7
+git version 2.54.0 (Apple Git-157)
+
+Dependencies: Python standard library only
+Third-party ML frameworks: Not required
